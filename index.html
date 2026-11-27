@@ -1,7 +1,31 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172b25"><title>Gather & Flame | Cook. Create. Entertain.</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100b08"><title>Gather & Flame | Cook. Create. Entertain.</title>
 <style>
 :root{font-family:system-ui,-apple-system,sans-serif;color:#f7eee0;background:#12231f}*{box-sizing:border-box}body{margin:0}header{padding:20px 5%;display:flex;justify-content:space-between;align-items:center;background:#172b25;border-bottom:1px solid #405147}h1{margin:0;color:#e9b77c;font-family:Georgia,serif;letter-spacing:1px}h2{font-family:Georgia,serif;color:#f4d3a8}p{line-height:1.55;color:#c6cfc7}nav{display:flex;flex-wrap:wrap;gap:8px;padding:14px 5%;background:#192e27}button,.btn{background:#c98c53;color:#17231c;border:0;padding:11px 15px;border-radius:10px;font-weight:700;cursor:pointer}nav button{background:#30443a;color:#fff}nav button.active{background:#d39b64;color:#15251d}main{max-width:1150px;margin:auto;padding:24px 5% 80px}.hero{background:linear-gradient(110deg,#284637,#192e28);padding:32px;border-radius:18px}.hero h2{font-size:clamp(27px,5vw,48px);margin:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}.card{background:#20372e;border:1px solid #3e5748;border-radius:15px;padding:20px}.card h3{color:#eac090;margin:0 0 10px}input,textarea,select{width:100%;padding:12px;margin:8px 0 14px;border:1px solid #66806d;border-radius:9px;background:#14271f;color:#fff;font:inherit}label{display:block;font-weight:650;margin-top:8px}.muted{color:#adbbb0;font-size:14px}.tag{display:inline-block;background:#3a5142;border-radius:20px;padding:5px 9px;color:#f3d4a7;font-size:12px}.hidden{display:none}ul{line-height:1.9}footer{text-align:center;padding:25px;color:#9baea1}a{color:#f1be87} .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.row button{flex:0 0 auto}
+</style><style id="flame-theme">
+:root{color-scheme:dark;background:#090808;color:#fff4df;font-family:system-ui,-apple-system,sans-serif;--gold:#ffd478;--edge:#c48a28;--red:#a51d12}
+body{min-height:100vh;background:radial-gradient(ellipse at 0% 0%,#64200788,transparent 34%),radial-gradient(ellipse at 100% 12%,#a43b0c44,transparent 32%),repeating-linear-gradient(125deg,#ffffff02 0 1px,transparent 1px 5px),#090808}
+header{position:relative;overflow:hidden;display:block;text-align:center;padding:32px 5% 27px;background:radial-gradient(ellipse at 5% 100%,#ffb52d 0%,#c13a0b 8%,transparent 34%),radial-gradient(ellipse at 95% 100%,#ffb52d 0%,#c13a0b 8%,transparent 34%),linear-gradient(#080808,#211009);border-bottom:3px double #e8b44f;box-shadow:0 4px 24px #ff650b44}
+header h1{font-family:Georgia,serif;font-size:clamp(36px,7vw,72px);text-transform:uppercase;letter-spacing:1px;color:#ffd478;text-shadow:0 2px #77410a,0 4px 12px #000,0 0 22px #f57b2855}
+header small{display:block;letter-spacing:4px;color:#fff2d2;margin:8px 0 12px;font-weight:700}
+header .tag{background:#1c1009;color:#e9c579;border:1px solid #a77a32}
+nav{justify-content:center;background:#100b08;border-bottom:1px solid #a56c22;padding:14px 4%;gap:9px}
+nav button{background:linear-gradient(#302015,#130c08);border:1px solid #b68132;color:#ffdf9b;box-shadow:inset 0 0 0 1px #000}
+nav button.active,button,.btn{background:linear-gradient(#c72b18,#720e08);color:#fff4d7;border:1px solid #f2c365;box-shadow:0 2px 6px #000;border-radius:7px}
+button:hover,.btn:hover{filter:brightness(1.2)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #ffdb8c;outline-offset:3px}
+main{max-width:1280px;padding:24px 4% 65px}
+h2,h3,h4{font-family:Georgia,serif;color:#ffd478!important}h2{font-size:clamp(24px,4vw,38px);text-shadow:0 2px #000}h3{font-size:22px}h4{border-bottom:1px solid #8d5c23;padding-bottom:7px;margin-bottom:8px}
+p,.muted{color:#e4d8c4}.muted{font-size:14px}
+.hero{background:radial-gradient(ellipse at 100% 100%,#9a290e66,transparent 48%),linear-gradient(135deg,#261309,#100d0b);border:2px solid #d8a64e;box-shadow:inset 0 0 0 3px #160e09,0 0 20px #f477171f;border-radius:14px}
+.card,section[style*="background:#101827"]{background:linear-gradient(145deg,#201711,#0e0c0b 65%)!important;border:1px solid #d9a747!important;border-radius:13px;box-shadow:inset 0 0 0 3px #100d0a,0 4px 14px #0007}
+.card h3{padding-bottom:10px;border-bottom:1px solid #b58032;color:#ffd478!important;text-transform:uppercase}
+.tag{background:#6d160d;border:1px solid #c6943c;color:#ffe3a2}
+input,textarea,select{background:#0d0a08;border:1px solid #a67532;color:#fff4df;border-radius:6px;accent-color:#d8a64e}
+input[type=checkbox]{width:auto;accent-color:#d8a64e}
+details{border:1px solid #674820;border-radius:8px;padding:10px;margin:10px 0;background:#100d0a}summary{color:#ffdb8c;cursor:pointer;font-weight:700}
+a{color:#ffda87}footer{border-top:2px double #c58a36;background:radial-gradient(ellipse at bottom,#9a2c0d66,transparent 65%),#100b08;color:#e3c18c;padding:32px 15px}
+@media(max-width:550px){header{padding:25px 12px}nav{gap:6px}nav button{font-size:12px;padding:9px 10px}.card{padding:16px}.grid{grid-template-columns:minmax(0,1fr)}main{padding:18px 12px 45px}.row{align-items:stretch}}
+@media print{body,main,.card,section{background:white!important;color:black!important;box-shadow:none!important}h2,h3,h4,p,.muted,label{color:black!important}nav,button,footer{display:none!important}}
 </style></head><body><header><div><h1>🔥 Gather & Flame</h1><small>COOK · CREATE · ENTERTAIN</small></div><span class="tag">Public preview</span></header><nav id="nav"></nav><main id="app"></main><footer>Gather & Flame · Made for memorable meals and good company</footer>
 <script>
 const tabs=['Discover','Recipes','Burger Lab','Party Planner','Pizza Calculator','Cocktail Bar','My Kitchen'];
