@@ -201,4 +201,21 @@ render=function(){if(tab!=="Appetisers")return beforeTwists();nav();$("#app").in
 function getRows(){const n=Math.max(1,Math.min(2000,Number($("#twist-count").value)||20))/20;return [n,$("#twist-dip").checked]}
 function refreshTwists(){const [n,d]=getRows();$("#twist-list").innerHTML="<h4>Ingredients</h4>"+ingredientTable(twistIngredients,n)+(d?"<h4>Lemon &amp; dill dipping sauce</h4>"+ingredientTable(twistDip,n):"")}
 $("#twist-count").oninput=refreshTwists;$("#twist-dip").onchange=refreshTwists;$("#twist-copy").onclick=async()=>{const [n,d]=getRows();try{await navigator.clipboard.writeText("Smoky Salmon Fire Twists\n"+[...twistIngredients,...(d?twistDip:[])].map(x=>x[0]+": "+qty(x[1]*n)+" "+x[2]).join("\n"));$("#twist-msg").textContent="Copied"}catch{$("#twist-msg").textContent="Copy unavailable"}};refreshTwists()};render();
+</script><script>
+const extraAppetiserSpecs=[{"name":"Salmon & Smoked Paprika Mousse","base":6,"label":"Number of servings","items":[["Red salmon (213g tins)",2,"tins"],["Powdered gelatine",1,"tbsp"],["Cold water or reserved salmon liquid",3,"tbsp"],["Pasteurised egg whites",2,"each"],["Double cream",150,"ml"],["Softened butter",60,"g"],["Lemon juice",1,"tbsp"],["Fresh dill or chives",2,"tbsp"],["Smoked paprika",0.5,"tsp"],["Cayenne or white pepper",1,"pinch"],["Salt and black pepper",null,"to taste"],["Cucumber, lemon and dill",null,"to garnish"]]},{"name":"Smoked Salmon, Garlic & Dill Twists","base":20,"label":"Number of twists (approximate)","items":[["Ready-rolled puff pastry (340g sheets)",2,"sheets"],["Smoked salmon",100,"g"],["Garlic and herb cream cheese",0.5,"tub"],["Fresh dill",1,"tbsp"],["Egg yolk",1,"each"],["Milk",1,"tbsp"]]}];
+const beforeExtraAppetisers=render;
+render=function(){beforeExtraAppetisers();if(tab!=="Appetisers")return;
+const app=$("#app");
+extraAppetiserSpecs.forEach((spec,i)=>{
+const card=Array.from(app.querySelectorAll("article.card")).find(c=>c.querySelector("h3")?.textContent===spec.name);
+if(!card)return;
+const panel=document.createElement("div");
+panel.innerHTML='<label>'+safe(spec.label)+'<input type="number" min="1" max="2000" value="'+spec.base+'"></label><h4>Ingredients &amp; shopping list</h4><div data-extra-list></div><button type="button" data-extra-copy>Copy shopping list</button><p class="muted" data-extra-msg></p><p class="muted">Round up whole packs and eggs when shopping. Season and garnish to taste.</p>';
+card.insertBefore(panel,card.querySelector("details"));
+const input=panel.querySelector("input"),list=panel.querySelector("[data-extra-list]"),msg=panel.querySelector("[data-extra-msg]");
+function factor(){return Math.max(1,Math.min(2000,Number(input.value)||spec.base))/spec.base}
+function rows(){return spec.items.map(([name,n,unit])=>[name,n===null?unit:qty(n*factor())+" "+unit])}
+function refresh(){list.innerHTML='<table><tbody>'+rows().map(([name,value])=>'<tr><td>'+safe(name)+'</td><td>'+safe(value)+'</td></tr>').join("")+'</tbody></table>';msg.textContent=""}
+input.oninput=refresh;panel.querySelector("[data-extra-copy]").onclick=async()=>{try{await navigator.clipboard.writeText(spec.name+"\n"+rows().map(([a,b])=>a+": "+b).join("\n"));msg.textContent="Copied"}catch{msg.textContent="Copy unavailable"}};refresh();
+});};render();
 </script></body></html>
